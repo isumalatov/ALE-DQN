@@ -22,12 +22,9 @@ LDFLAGS := -L$(ALE_DIR) -lale -lSDL -lSDLmain -lz -Wl,-rpath=$(ALE_DIR)
 COMMON_SRCS := $(SRC_DIR)/RamExtractor.cpp
 COMMON_OBJS := $(COMMON_SRCS:.cpp=.o)
 
-TARGETS := ale_agent level0 level1 level2 level3 manual_check
+TARGETS := level0 level1 level2 level3 manual_check
 
 all: $(TARGETS)
-
-ale_agent: $(SRC_DIR)/main.o $(COMMON_OBJS)
-	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDFLAGS)
 
 manual_check: $(SRC_DIR)/manual_check.o $(COMMON_OBJS)
 	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDFLAGS)
